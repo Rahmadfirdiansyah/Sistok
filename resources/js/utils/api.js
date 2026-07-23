@@ -1,6 +1,7 @@
 // resources/js/utils/api.js
 import axios from 'axios'
 import router from '../router'
+import { clearCache } from './cache'
 
 /**
  * =========================================================================
@@ -44,6 +45,10 @@ api.interceptors.request.use(config => {
 
 // Response Interceptor: Menangani respon global (cth: otomatis logout & redirect ke login jika token expired / 401)
 api.interceptors.response.use(response => {
+  // Clear frontend cache on any data mutation to ensure fresh data on next navigation
+  if (['post', 'put', 'patch', 'delete'].includes(response.config.method?.toLowerCase())) {
+    clearCache()
+  }
   return response
 }, error => {
   if (error.response && error.response.status === 401) {

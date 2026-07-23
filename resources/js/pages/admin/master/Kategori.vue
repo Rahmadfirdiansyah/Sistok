@@ -188,7 +188,7 @@ export default {
                         deskripsi: this.form.deskripsi,
                     })
                     const icon = icons[this.kategoris.length % icons.length]
-                    this.kategoris.push({
+                    this.kategoris.unshift({
                         ...response.data,
                         ...icon,
                     })

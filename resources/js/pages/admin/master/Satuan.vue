@@ -188,7 +188,7 @@ export default {
             nama: this.form.nama,
             keterangan: this.form.keterangan,
           })
-          this.satuans.push({
+          this.satuans.unshift({
             ...response.data,
             digunakan: 0,
           })

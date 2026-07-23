@@ -69,7 +69,7 @@
                 <span class="text-[11.5px] font-mono font-semibold text-indigo-500 bg-indigo-50 px-2 py-0.5 rounded-lg">{{ b.kode }}</span>
               </td>
               <td class="px-4 py-3.5 text-center">
-                <img v-if="b.gambar" :src="b.gambar" alt="Gambar" class="w-10 h-10 object-cover rounded-lg border border-gray-100 mx-auto" />
+                <img v-if="b.gambar" :src="b.gambar" @click="zoomImage(b.gambar, b.nama)" alt="Gambar" class="w-10 h-10 object-cover rounded-lg border border-gray-100 mx-auto cursor-pointer hover:opacity-80 transition-opacity" title="Klik untuk perbesar" />
                 <div v-else class="w-10 h-10 mx-auto rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-300">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                 </div>
@@ -231,7 +231,7 @@
         <div>
           <label class="block text-[11.5px] font-semibold text-gray-500 mb-1.5">Gambar Barang <span class="text-gray-400 font-normal">(opsional)</span></label>
           <div v-if="form.gambarPreview || form.gambar" class="mb-3">
-            <img :src="form.gambarPreview || form.gambar" class="h-32 rounded-xl object-cover border border-gray-200" />
+            <img :src="form.gambarPreview || form.gambar" @click="zoomImage(form.gambarPreview || form.gambar, form.nama)" class="h-32 rounded-xl object-cover border border-gray-200 cursor-pointer hover:opacity-80 transition-opacity" title="Klik untuk perbesar" />
           </div>
           <input type="file" accept="image/*" @change="handleFileChange" :disabled="isStaff && !!form.id" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm text-gray-700 bg-white disabled:bg-gray-50" />
           <p class="text-[11px] text-gray-400 mt-1">Gambar akan otomatis dikompres sebelum diunggah.</p>
@@ -415,7 +415,7 @@ export default {
           const response = await api.post('/barangs', formData, {
             headers: { 'Content-Type': 'multipart/form-data' }
           })
-          this.barangs.push(response.data)
+          this.barangs.unshift(response.data)
         }
         this.modal = false
         toastSuccess('Barang berhasil disimpan!')
@@ -475,6 +475,10 @@ export default {
         }
         reader.onerror = error => reject(error)
       })
+    },
+    zoomImage(url, nama) {
+      const { viewImage } = useSwal()
+      viewImage(url, nama || 'Pratinjau Gambar')
     },
     async hapus(b) {
       if (this.isStaff) return

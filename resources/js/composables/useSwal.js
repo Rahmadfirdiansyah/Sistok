@@ -199,6 +199,27 @@ export function useSwal() {
     return result.isConfirmed
   }
 
+  /**
+   * Lihat / Zoom Gambar
+   * @param {string} url - URL gambar
+   * @param {string} title - Judul modal
+   */
+  function viewImage(url, title = 'Pratinjau Gambar') {
+    if (!url) return;
+    Swal.fire({
+      imageUrl: url,
+      imageAlt: title,
+      showConfirmButton: false,
+      showCloseButton: true,
+      customClass: {
+        image: 'max-w-full max-h-[85vh] object-contain rounded-xl m-0',
+        popup: 'rounded-2xl bg-transparent shadow-none',
+        closeButton: 'bg-white/80 hover:bg-white text-gray-800 rounded-full w-8 h-8 flex items-center justify-center'
+      },
+      backdrop: 'rgba(0,0,0,0.85)'
+    })
+  }
+
   return {
     confirmDelete,
     confirmLogout,
@@ -208,5 +229,6 @@ export function useSwal() {
     toastError,
     alertError,
     alertSuccess,
+    viewImage,
   }
 }
