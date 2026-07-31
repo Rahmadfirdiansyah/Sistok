@@ -20,7 +20,7 @@ class DashboardController extends Controller
         $totalBarang = Barang::count();
         $barangMasukToday = BarangMasuk::whereDate('tanggal', $today)->sum('jumlah');
         $barangKeluarToday = BarangKeluar::whereDate('tanggal', $today)->sum('jumlah');
-        $stokKritisCount = Barang::whereColumn('stok', '<=', 'min_stok')->count();
+        $stokKritisCount = Barang::whereColumn('stok', '<', 'min_stok')->count();
 
         // Changes
         $newBarangsThisMonth = Barang::whereDate('created_at', '>=', $startOfMonth)->count();
@@ -29,7 +29,7 @@ class DashboardController extends Controller
 
         // 2. Low stock list
         $lowStock = Barang::with(['kategori', 'lokasi', 'satuan'])
-            ->whereColumn('stok', '<=', 'min_stok')
+            ->whereColumn('stok', '<', 'min_stok')
             ->orderBy('stok', 'asc')
             ->limit(5)
             ->get()

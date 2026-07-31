@@ -231,8 +231,8 @@
           <transition name="slide-fade">
             <div v-if="notifOpen" class="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 z-50 overflow-hidden">
               <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-                <h3 class="font-bold text-slate-700 text-[13px] m-0">Notifikasi Stok</h3>
-                <span v-if="notifCount > 0" class="text-[10px] font-bold bg-red-50 text-red-500 px-2.5 py-0.5 rounded-full">{{ notifCount }} Kritis</span>
+                <h3 class="font-bold text-slate-700 text-[13px] m-0">Notifikasi untuk SPB</h3>
+                <span v-if="notifCount > 0" class="text-[10px] font-bold bg-red-50 text-red-500 px-2.5 py-0.5 rounded-full">{{ notifCount }} Peringatan</span>
               </div>
               
               <div class="max-h-64 overflow-y-auto divide-y divide-slate-50">
